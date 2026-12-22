@@ -1,44 +1,32 @@
-# This is a basic workflow to help you get started with Actions
+name: Flip
 
-name: CI
-
-# Controls when the action will run. 
 on:
-  # Triggers the workflow on push or pull request events but only for the master branch
   schedule:
-    - cron: "15 * * * *"
+    - cron: "20 2 * * 1-5"   # 10:20 in Hong Kong. The 09:30 beacon decides the flip, so a late run changes nothing.
+    - cron: "20 7 * * 1-5"   # second chance if GitHub dropped the first
+  workflow_dispatch:
 
+permissions:
+  contents: write
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+concurrency: flip
+
 jobs:
-  # This workflow contains a single job called "build"
-  autocommit:
-    # The type of runner that the job will run on
+  flip:
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    timeout-minutes: 10
     steps:
-      - id: Roll_dice
-        run: echo "PROCEED=$((RANDOM%2))" >> $GITHUB_ENV
-        shell: bash
-
-      - if: env.PROCEED == '0'
-        name: Cancelling
-        uses: andymckay/cancel-action@0.2
-
-      - if: env.PROCEED == '0'
-        name: Waiting for cancellation
-        run: sleep 60
-
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
-
-      # Runs a single command using the runners shell
-      - name: Auto Commit
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 flip.py
+      - name: Check the whole ledger, then commit the day
         run: |
-          git config --local user.email "billpwchan@hotmail.com"
-          git config --local user.name "Bill Chan"
-          git remote set-url origin https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
-          git pull --rebase
-          git commit --allow-empty -m "[UPDATE] Auto Commit"
+          [ -f message.txt ] || exit 0
+          python3 check.py
+          python3 crowd.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger.csv summary.json
+          git commit -F message.txt
           git push

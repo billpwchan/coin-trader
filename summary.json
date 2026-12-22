@@ -1,0 +1,21 @@
+{
+ "since": "2022-03-08",
+ "to": "2026-12-22",
+ "heads": 18745,
+ "opens": 1179,
+ "orders": 570,
+ "before_costs": 690327,
+ "after_costs": 301449,
+ "costs_paid": 468735,
+ "stamp_duty": 339016,
+ "holding_tencent": 953273,
+ "beats": 0.238,
+ "crowd": {
+  "coins": 5000,
+  "opens": 1179,
+  "before": 0.4842,
+  "after": 0.0212,
+  "median_before": 982395,
+  "median_after": 411011
+ }
+}
