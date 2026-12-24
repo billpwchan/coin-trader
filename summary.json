@@ -1,21 +1,21 @@
 {
  "since": "2022-03-08",
- "to": "2026-12-23",
+ "to": "2026-12-24",
  "heads": 18745,
- "opens": 1180,
+ "opens": 1181,
  "orders": 571,
- "before_costs": 690327,
- "after_costs": 301032,
+ "before_costs": 700207,
+ "after_costs": 305192,
  "costs_paid": 469152,
  "stamp_duty": 339298,
- "holding_tencent": 951649,
- "beats": 0.238,
+ "holding_tencent": 965724,
+ "beats": 0.25,
  "crowd": {
   "coins": 5000,
-  "opens": 1180,
-  "before": 0.4848,
-  "after": 0.0226,
-  "median_before": 982890,
-  "median_after": 408545
+  "opens": 1181,
+  "before": 0.4924,
+  "after": 0.0224,
+  "median_before": 989705,
+  "median_after": 411894
  }
 }
